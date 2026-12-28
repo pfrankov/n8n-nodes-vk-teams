@@ -122,16 +122,18 @@ npm install /absolute/path/to/n8n-nodes-vk-teams
 
 Поля:
 
-- `Bot Token` — токен бота из Metabot
-- `Base URL` — базовый адрес VK Teams API
+- `Bot Token` — токен бота из Metabot.
+- `Base URL` — адрес Bot API, указанный Metabot для этого бота.
 
 Примеры `Base URL`:
 
-- `https://api.internal.myteam.mail.ru`
-- `https://teams.company.example`
-- `https://teams.company.example/bot/v1`
+- `https://myteam.mail.ru` — пример адреса облачного VK Teams.
+- `https://teams.company.example` — собственный сервер.
+- `https://teams.company.example/bot/v1` — собственный сервер с полным путём API.
 
 Если указан только хост, пакет добавит `/bot/v1`. Если URL уже заканчивается на `/bot/v1`, путь не будет продублирован.
+
+Если проверка credentials возвращает `Invalid token`, сначала сверьте `Base URL` с адресом в Metabot: токен одного сервера может не работать на другом. Предзаполненный адрес `https://api.internal.myteam.mail.ru` сохранён для совместимости с существующими credentials. Замените его, если Metabot указал другой сервер.
 
 ## Быстрый старт
 
